@@ -101,7 +101,7 @@ export async function createGatewayUrl(input:{orderId:string; amount:string; cur
     riskSpeed: 0,
   });
   await Orders.savePaymentoToken(input.orderId, token);   // the return page and reconciliation look orders up by token
-  return `https://app.paymento.io/gateway?token=${encodeURIComponent(token)}`;
+  return `https://pay.paymento.io/${encodeURIComponent(token)}`;
 }
 ```
 
