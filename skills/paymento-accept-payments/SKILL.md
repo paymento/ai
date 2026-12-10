@@ -25,7 +25,7 @@ Base URL `https://api.paymento.io`. Every call sends the header `Api-Key: <the s
 
 0. **Set the IPN URL once per store**: `POST /v1/payment/settings` with `{ "ipN_URL": "https://…/api/paymento/ipn", "ipN_Method": 1 }`. It persists; do not call it per payment. A one-off setup script or admin action is enough.
 1. **Create the payment**: `POST /v1/payment/request` with `{ fiatAmount, fiatCurrency, returnUrl, orderId }` (optional: `riskSpeed`, `language`, `emailAddress`, `tokenExpiryDate`, `cryptoAmounts`, `additionalData`). Check `success`, then the token is `body`. Save the token with the order before redirecting.
-2. **Redirect** the customer to `https://app.paymento.io/gateway?token={token}`.
+2. **Redirect** the customer to `https://pay.paymento.io/{token}` (the token is the path; the old `https://app.paymento.io/gateway?token={token}` form only redirects there).
 3. **Receive the IPN** at the IPN URL: check the `X-HMAC-SHA256-Signature` header, store the callback durably, answer `2xx`.
 4. **Verify**: `POST /v1/payment/verify` with `{ "token": "…" }` and act on `body.orderStatus`.
 5. **Fulfil** when `orderStatus` is `8` (Approve) or `7` (Paid). Never on anything a browser reported.

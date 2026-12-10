@@ -32,7 +32,7 @@ Success: `{ "success": true, "message": "", "body": "3256e147c6fe4d36a9341a5112e
 
 An identical request body sent again shortly after, while that order is still `Initialize`, returns the same token instead of a second order.
 
-Redirect the customer to `https://app.paymento.io/gateway?token={token}`.
+Redirect the customer to `https://pay.paymento.io/{token}`. The old form, `https://app.paymento.io/gateway?token={token}`, still works by redirecting there; do not generate it in new code.
 
 ## POST /v1/payment/verify
 
